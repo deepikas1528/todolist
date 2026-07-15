@@ -1,0 +1,22 @@
+{
+  "name": "opsboard-lite-api",
+  "version": "1.0.0",
+  "description": "Simple mock REST API for task and inventory management",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "keywords": [
+    "rest",
+    "api",
+    "tasks",
+    "inventory",
+    "mock"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

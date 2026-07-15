@@ -1,0 +1,246 @@
+{
+  "info": {
+    "name": "Opsboard Lite API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Simple Postman collection for the local task and inventory API."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Overview",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/overview",
+          "host": ["{{baseUrl}}"],
+          "path": ["overview"]
+        }
+      }
+    },
+    {
+      "name": "List Tasks",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/tasks",
+          "host": ["{{baseUrl}}"],
+          "path": ["tasks"]
+        }
+      }
+    },
+    {
+      "name": "Get Task By ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/tasks/task-001",
+          "host": ["{{baseUrl}}"],
+          "path": ["tasks", "task-001"]
+        }
+      }
+    },
+    {
+      "name": "Create Task",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Review API draft\",\n  \"description\": \"Check endpoints and examples\",\n  \"status\": \"todo\",\n  \"priority\": \"urgent\",\n  \"owner\": \"Deepika\",\n  \"labels\": [\"api\", \"review\"],\n  \"dueDate\": \"2026-07-25\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/tasks",
+          "host": ["{{baseUrl}}"],
+          "path": ["tasks"]
+        }
+      }
+    },
+    {
+      "name": "Update Task",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Review API draft\",\n  \"description\": \"Check endpoints, payloads, and status codes\",\n  \"status\": \"in_progress\",\n  \"priority\": \"high\",\n  \"owner\": \"Deepika\",\n  \"labels\": [\"api\", \"qa\"],\n  \"dueDate\": \"2026-07-26\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/tasks/task-001",
+          "host": ["{{baseUrl}}"],
+          "path": ["tasks", "task-001"]
+        }
+      }
+    },
+    {
+      "name": "Patch Task Status",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"blocked\",\n  \"labels\": [\"blocked\", \"dependency\"]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/tasks/task-002",
+          "host": ["{{baseUrl}}"],
+          "path": ["tasks", "task-002"]
+        }
+      }
+    },
+    {
+      "name": "Delete Task",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/tasks/task-002",
+          "host": ["{{baseUrl}}"],
+          "path": ["tasks", "task-002"]
+        }
+      }
+    },
+    {
+      "name": "List Items",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/items",
+          "host": ["{{baseUrl}}"],
+          "path": ["items"]
+        }
+      }
+    },
+    {
+      "name": "Get Item By ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/items/item-001",
+          "host": ["{{baseUrl}}"],
+          "path": ["items", "item-001"]
+        }
+      }
+    },
+    {
+      "name": "Create Item",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Desk Lamp\",\n  \"description\": \"LED lamp for work desk\",\n  \"sku\": \"LMP-310\",\n  \"quantity\": 12,\n  \"reorderLevel\": 5,\n  \"category\": \"office\",\n  \"location\": \"Shelf-A1\",\n  \"price\": 29.99\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/items",
+          "host": ["{{baseUrl}}"],
+          "path": ["items"]
+        }
+      }
+    },
+    {
+      "name": "Update Item",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Desk Lamp\",\n  \"description\": \"LED lamp for work desk and study corner\",\n  \"sku\": \"LMP-310\",\n  \"quantity\": 10,\n  \"reorderLevel\": 5,\n  \"category\": \"office\",\n  \"location\": \"Shelf-A1\",\n  \"price\": 27.99\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/items/item-001",
+          "host": ["{{baseUrl}}"],
+          "path": ["items", "item-001"]
+        }
+      }
+    },
+    {
+      "name": "Patch Item Quantity",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"quantity\": 4\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/items/item-002",
+          "host": ["{{baseUrl}}"],
+          "path": ["items", "item-002"]
+        }
+      }
+    },
+    {
+      "name": "Restock Item",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 6\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/items/item-002/restock",
+          "host": ["{{baseUrl}}"],
+          "path": ["items", "item-002", "restock"]
+        }
+      }
+    },
+    {
+      "name": "Delete Item",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/items/item-002",
+          "host": ["{{baseUrl}}"],
+          "path": ["items", "item-002"]
+        }
+      }
+    }
+  ]
+}
